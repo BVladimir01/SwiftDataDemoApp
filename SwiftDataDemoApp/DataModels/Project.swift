@@ -11,7 +11,7 @@ import Foundation
 @Model
 class Project {
     
-    var id: UUID
+    @Attribute(.unique) var id: UUID
     var title: String
     var deadline: Date?
     @Relationship(inverse: \Employee.projects) var assignees: [Employee]

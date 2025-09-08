@@ -8,13 +8,14 @@
 import SwiftData
 import Foundation
 
+
 @Model
 class Employee {
     
     @Attribute(.unique) var id: UUID
     var name: String
     var team: Team?
-    @Relationship(deleteRule: .nullify) var projects: [Project]
+    @Relationship var projects: [Project]
     
     init(name: String, team: Team? = nil, projects: [Project]? = []) {
         self.id = UUID()
