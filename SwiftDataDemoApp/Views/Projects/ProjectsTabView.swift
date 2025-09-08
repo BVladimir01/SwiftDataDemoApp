@@ -11,12 +11,7 @@ import SwiftData
 
 // MARK: - ProjectsTabView
 struct ProjectsTabView: View {
-    
-    // MARK: - Private Properties
-    
-    @Environment(\.modelContext) private var context
-    @Query private var projects: [Project]
-    
+
     // MARK: - Private Properties - State
     
     @State private var isProjecting: Bool = false

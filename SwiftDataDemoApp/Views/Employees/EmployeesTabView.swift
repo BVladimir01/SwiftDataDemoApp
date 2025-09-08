@@ -12,11 +12,6 @@ import SwiftData
 // MARK: - EmployeesTabView
 struct EmployeesTabView: View {
     
-    // MARK: - Private Properties
-    
-    @Environment(\.modelContext) private var context
-    @Query private var employees: [Employee]
-    
     // MARK: - Private Properties - State
     
     @State private var isHiring: Bool = false
