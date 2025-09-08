@@ -14,7 +14,7 @@ class Employee {
     @Attribute(.unique) var id: UUID
     var name: String
     var team: Team?
-    var projects: [Project]
+    @Relationship(deleteRule: .nullify) var projects: [Project]
     
     init(name: String, team: Team? = nil, projects: [Project]? = []) {
         self.id = UUID()

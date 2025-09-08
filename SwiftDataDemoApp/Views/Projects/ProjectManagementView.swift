@@ -17,12 +17,6 @@ struct ProjectManagementView: View {
     private let project: Project
     
     @Query private var employees: [Employee]
-    private var displayedEmployees: [Employee] {
-        employees.filter { employee in
-            !employee.projects.contains(project)
-        }
-    }
-    
     @Environment(\.modelContext) private var context
     @Environment(\.dismiss) private var dismiss
     
@@ -34,7 +28,7 @@ struct ProjectManagementView: View {
     
     var body: some View {
         NavigationStack {
-            List(displayedEmployees,
+            List(employees,
                  selection: $selectedEmployees) { employee in
                 rowView(for: employee)
             }
@@ -76,6 +70,11 @@ struct ProjectManagementView: View {
     
     init(project: Project) {
         self.project = project
+        let assignedEmployeesIDs = project.assignees.map { $0.id }
+        let filter = #Predicate<Employee> { employee in
+            !assignedEmployeesIDs.contains(employee.id)
+        }
+        _employees = Query(filter: filter)
     }
     
 }
