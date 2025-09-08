@@ -48,8 +48,8 @@ struct ProjectsListView: View {
                 }
             }
             Spacer()
-            if project.dueDate != nil {
-                Text(project.dueDate?.formatted(date: .abbreviated, time: .omitted) ?? "")
+            if project.deadline != nil {
+                Text(project.deadline?.formatted(date: .abbreviated, time: .omitted) ?? "")
             }
         }
     }

@@ -83,7 +83,7 @@ struct ProjectManagementView: View {
 // MARK: - Preview
 #Preview {
     ProjectManagementView(project: Project(title: "Some Project",
-                                           dueDate: .now + 10000,
+                                           deadline: .now + 10000,
                                            assignees: []))
     .modelContainer(for: Employee.self, inMemory: false) { result in
         switch result {

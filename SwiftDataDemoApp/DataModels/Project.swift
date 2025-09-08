@@ -13,13 +13,13 @@ class Project {
     
     var id: UUID
     var title: String
-    var dueDate: Date?
+    var deadline: Date?
     @Relationship(inverse: \Employee.projects) var assignees: [Employee]
     
-    init(title: String, dueDate: Date? = nil, assignees: [Employee]? = []) {
+    init(title: String, deadline: Date? = nil, assignees: [Employee]? = []) {
         self.id = UUID()
         self.title = title
-        self.dueDate = dueDate
+        self.deadline = deadline
         self.assignees = assignees ?? []
     }
     

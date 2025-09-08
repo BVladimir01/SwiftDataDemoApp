@@ -23,9 +23,9 @@ struct ProjectDetailView: View {
     
     @State private var title: String
     @State private var hasDueDate: Bool
-    @State private var _dueDate: Date
-    private var dueDate: Date? {
-        hasDueDate ? _dueDate : nil
+    @State private var _deadline: Date
+    private var deadline: Date? {
+        hasDueDate ? _deadline : nil
     }
     
     // MARK: - Views
@@ -55,10 +55,10 @@ struct ProjectDetailView: View {
     private var generalInfoSection: some View {
         Section("General Info") {
             TextField("Enter Project Title", text: $title)
-            Toggle("Project has due Date", isOn: $hasDueDate)
+            Toggle("Project has Deadline", isOn: $hasDueDate)
             if hasDueDate {
                 DatePicker("Project's due Date",
-                           selection: $_dueDate,
+                           selection: $_deadline,
                            displayedComponents: [.date])
             }
         }
@@ -89,7 +89,7 @@ struct ProjectDetailView: View {
         Button("Save") {
             guard project == nil else { return }
             context.insert(Project(title: title,
-                                   dueDate: dueDate,
+                                   deadline: deadline,
                                    assignees: nil))
             dismiss()
         }
@@ -99,7 +99,7 @@ struct ProjectDetailView: View {
     
     private func saveChanges() {
         project?.title = title
-        project?.dueDate = dueDate
+        project?.deadline = deadline
     }
     
     // MARK: - Initializer
@@ -107,19 +107,19 @@ struct ProjectDetailView: View {
     init(project: Project? = nil) {
         guard let project else {
             self.project = nil
-            self._dueDate = .now
+            self._deadline = .now
             self.hasDueDate = false
             self.title = ""
             return
         }
         self.project = project
         self.title = project.title
-        if let dueDate = project.dueDate {
+        if let dueDate = project.deadline {
             hasDueDate = true
-            self._dueDate = dueDate
+            self._deadline = dueDate
         } else {
             hasDueDate = false
-            self._dueDate = .now
+            self._deadline = .now
         }
     }
     
@@ -129,7 +129,7 @@ struct ProjectDetailView: View {
 // MARK: - Preview
 #Preview {
     ProjectDetailView(project: Project(title: "Some Project",
-                                       dueDate: .now + 10000,
+                                       deadline: .now + 10000,
                                        assignees: []))
         .modelContainer(for: Employee.self, inMemory: false) { result in
             switch result {

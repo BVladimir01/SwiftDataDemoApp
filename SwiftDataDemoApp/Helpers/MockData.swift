@@ -18,10 +18,10 @@ func fillData(context: ModelContext) {
     let david = Employee(name: "David", team: .development)
     employees.append(contentsOf: [vladimir, alice, bob, clara, david])
     
-    let firstProject = Project(title: "First Project", dueDate: .now.addingTimeInterval(86400)) // +1 day
-    let redesign = Project(title: "Redesign Website", dueDate: .now.addingTimeInterval(86400 * 7)) // +7 days
-    let launchCampaign = Project(title: "Launch Campaign", dueDate: .now.addingTimeInterval(86400 * 14)) // +14 days
-    let qaSprint = Project(title: "QA Sprint", dueDate: .now.addingTimeInterval(86400 * 3)) // +3 days
+    let firstProject = Project(title: "First Project", deadline: .now.addingTimeInterval(86400)) // +1 day
+    let redesign = Project(title: "Redesign Website", deadline: .now.addingTimeInterval(86400 * 7)) // +7 days
+    let launchCampaign = Project(title: "Launch Campaign", deadline: .now.addingTimeInterval(86400 * 14)) // +14 days
+    let qaSprint = Project(title: "QA Sprint", deadline: .now.addingTimeInterval(86400 * 3)) // +3 days
     projects.append(contentsOf: [firstProject, redesign, launchCampaign, qaSprint])
     
     firstProject.assignees = [vladimir, alice]
